@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    scroll-behavior: smooth;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #000; 
+    border-left: 1px solid rgba(0,255,0,0.2);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 0, 0.5); 
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #0f0; 
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Cyber Panels & Borders */
+.cyber-panel {
+    border: 1px solid rgba(0, 255, 0, 0.5);
+    position: relative;
+}
+.cyber-panel::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px;
+    width: 12px; height: 12px;
+    border-top: 2px solid #fff; border-left: 2px solid #fff;
+    transition: all 0.3s ease;
+}
+.cyber-panel::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 12px; height: 12px;
+    border-bottom: 2px solid #fff; border-right: 2px solid #fff;
+    transition: all 0.3s ease;
+}
+
+/* Hover effects for panels */
+.cyber-panel:hover::before, .cyber-panel:hover::after {
+    width: 20px; height: 20px;
+    border-color: #0f0;
+}
+.hover-glitch:hover {
+    animation: slight-glitch 0.2s infinite;
+}
+
+@keyframes slight-glitch {
+    0% { transform: translate(0) }
+    20% { transform: translate(-1px, 1px) }
+    40% { transform: translate(-1px, -1px) }
+    60% { transform: translate(1px, 1px) }
+    80% { transform: translate(1px, -1px) }
+    100% { transform: translate(0) }
+}
+
+/* Scanlines Overlay */
+.scanlines {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.25) 50%,
+        rgba(0,0,0,0.25)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Text Glitch Effect */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: black;
+}
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-1 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 blue;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip: rect(11px, 9999px, 86px, 0); }
+    10% { clip: rect(93px, 9999px, 66px, 0); }
+    20% { clip: rect(89px, 9999px, 7px, 0); }
+    100% { clip: rect(11px, 9999px, 86px, 0); }
+}
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    10% { clip: rect(2px, 9999px, 11px, 0); }
+    20% { clip: rect(44px, 9999px, 88px, 0); }
+    100% { clip: rect(65px, 9999px, 100px, 0); }
+}
+
+/* GSAP Start State */
+.gs-reveal {
+    opacity: 0;
+    visibility: hidden;
+}
